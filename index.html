@@ -238,7 +238,11 @@
       b.dataset.v = v; box.appendChild(b);
     });
   }
-  function clamp(k, v){ v = Math.round(Number(v)); if(!isFinite(v)) v = LIM[k][0]; return Math.min(LIM[k][1], Math.max(LIM[k][0], v)); }
+  function clamp(k, v){
+  v = Math.round(Number(v)); if(!isFinite(v)) v = LIM[k][0];
+  const max = k === "count" ? pool().length : LIM[k][1];
+  return Math.min(max, Math.max(LIM[k][0], v));
+  }
   function renderSetup(){
     LIM.count[1] = pool().length;
     S.count = clamp("count", S.count);
