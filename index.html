@@ -216,7 +216,7 @@
   };
 
   const $ = id => document.getElementById(id);
-  const S = Object.assign({level:"easy", count:60, tmin:5, tmax:0, showTimer:false, sound:true, vibro:true}, store.get("settings", {}));
+  const S = Object.assign({level:"easy", count:60, tmin:5, tmax:60, showTimer:false, sound:true, vibro:true}, store.get("settings", {}));
   let game = store.get("game", null); // {cards:[{s, used}], }
 
   // ---------- setup UI ----------
